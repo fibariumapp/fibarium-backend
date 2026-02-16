@@ -1,0 +1,49 @@
+{
+  "premium_base_points": 100,
+  "common_base_points": 50,
+  "premium_user_invite_percentages": [
+    100,
+    75,
+    50
+  ],
+  "common_user_invite_percentages": [
+    100,
+    75,
+    50
+  ],
+  "spinner_reward_percentages": [
+    35,
+    10,
+    5
+  ],
+  "shop_payment_percentages": [
+    15,
+    7,
+    3
+  ],
+  "guild_payment_percentages": [
+    35,
+    10,
+    5
+  ],
+  "achievement_reward_percentages": [
+    35,
+    10,
+    5
+  ],
+  "task_reward_percentages": [
+    35,
+    10,
+    5
+  ],
+  "guild_access_percentages": [
+    35,
+    10,
+    5
+  ],
+  "guild_game_percentages": [
+    35,
+    10,
+    5
+  ]
+}

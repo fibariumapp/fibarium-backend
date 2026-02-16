@@ -1,0 +1,51 @@
+[
+  {
+    "title": "10",
+    "points": 10,
+    "is_active": true,
+    "probability": 0.2
+  },
+  {
+    "title": "50",
+    "points": 50,
+    "is_active": true,
+    "probability": 0.2
+  },
+  {
+    "title": "100",
+    "points": 100,
+    "is_active": true,
+    "probability": 0.15
+  },
+  {
+    "title": "200",
+    "points": 200,
+    "is_active": true,
+    "probability": 0.14
+  },
+  {
+    "title": "300",
+    "points": 300,
+    "is_active": true,
+    "probability": 0.1
+  },
+  {
+    "title": "500",
+    "points": 500,
+    "is_active": true,
+    "probability": 0.1
+  },
+  {
+    "title": "1000",
+    "points": 1000,
+    "is_active": true,
+    "probability": 0.07
+  },
+  {
+    "title": "+2",
+    "points": 0,
+    "increase": 2,
+    "is_active": true,
+    "probability": 0.03
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Claim 1",
+    "type": 12,
+    "points": 100,
+    "priority": 1,
+    "prop_data": {
+      "count": 1
+    },
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "Claim 3",
+    "type": 13,
+    "points": 300,
+    "priority": 2,
+    "prop_data": {
+      "count": 3
+    },
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "Claim 5",
+    "type": 14,
+    "points": 500,
+    "priority": 3,
+    "prop_data": {
+      "count": 5
+    },
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "Claim 10",
+    "type": 15,
+    "points": 1000,
+    "priority": 4,
+    "prop_data": {
+      "count": 10
+    },
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  }
+]

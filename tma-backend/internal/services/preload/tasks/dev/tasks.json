@@ -1,0 +1,75 @@
+[
+  {
+    "name": "Ton Wallet",
+    "description": "Install TON Wallet from <a href='https://t.me/wallet'>@wallet</a> and bind your TON wallet for completion tasks and get rewards (NFT, SBT, points).",
+    "logo_urls": [
+      "toncoin.svg"
+    ],
+    "type": 4,
+    "points": 1000,
+    "priority": 1,
+    "prop_data": {
+      "chain_id": 950000
+    },
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true,
+    "short_info": "1. Bind TON Wallet."
+  },
+  {
+    "name": "TON DNS",
+    "parent_task_type": 4,
+    "logo_urls": [
+      "toncoin.svg"
+    ],
+    "type": 10005,
+    "points": 1000,
+    "prop_data": {
+      "address": "EQC3dNlesgVD8YbAazcauIrXBPfiVhMMr5YYk2in0Mtsz0Bz",
+      "chain_id": 950000
+    },
+    "priority": 3,
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true,
+    "short_info": "1. Bind TON Wallet.\n2. Create your TON DNS with *.ton domain from <a href='https://dns.ton.org' target='_blank'>official site</a>."
+  },
+  {
+    "name": "Fibarium Frens",
+    "parent_task_type": 4,
+    "logo_urls": [
+      "toncoin.svg"
+    ],
+    "type": 10007,
+    "points": 1000,
+    "prop_data": {
+      "address": "ADDRESS",
+      "chain_id": 950000
+    },
+    "priority": 4,
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true,
+    "short_info": "1. Bind TON Wallet.\n2. Get your first Fibarium Frens NFT."
+  },
+  {
+    "name": "Holder 1 TON",
+    "parent_task_type": 4,
+    "description": "Place at least 1 TON on your linked TON wallet as proof of experience interacting with the blockchain and further onboarding into our ecosystem, receiving rewards and prizes.",
+    "logo_urls": [
+      "toncoin.svg"
+    ],
+    "type": 10007,
+    "points": 500,
+    "prop_data": {
+      "balance": 1000000000,
+      "address": "EQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAM9c",
+      "chain_id": 950000
+    },
+    "priority": 7,
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true,
+    "short_info": "1. Bind TON Wallet.\n2. Top up your wallet with minimum 1 TON."
+  }
+]

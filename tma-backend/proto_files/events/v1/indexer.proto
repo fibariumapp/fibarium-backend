@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package events.v1;
+
+option go_package = "events/v1";
+
+enum TonIndexerEventType {
+  TonIndexerEventTypeUnspecified = 0;
+  TonIndexerEventTypeNftCollection = 1; // "nft_collection"
+  TonIndexerEventTypeNftItemTransfer = 2; // "nft_item" user received
+}
+
+message TonIndexerNftMetadata {
+  string minter_raw_address = 1; // raw address collection address
+  string content_uri = 2;
+  uint64 index = 3;
+  string name = 4;
+  string description = 5;
+  string image = 6;
+  bytes attributes = 7;
+  bytes raw_data = 8;
+}
+
+message TonIndexerEvent {
+  string hash = 1; // raw address
+  string contract_raw_address = 2; // raw address
+  string owner_raw_address = 3; // raw address
+  TonIndexerEventType type = 4;
+  int32 workchain = 5;
+  uint32 block_seqno = 6;
+  int64 shard = 7;
+  oneof content {
+    TonIndexerNftMetadata nftItemData = 8;
+  };
+}

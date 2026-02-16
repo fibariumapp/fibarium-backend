@@ -1,0 +1,15 @@
+[
+  {
+    "id": "0196bb11-02ef-77c8-8ec6-342ad1fd7078",
+    "name": "Buy 3 spins",
+    "description": "add 3 spins for fortune wheel",
+    "price": 100,
+    "status": 1,
+    "category": 1,
+    "currency_type": 2,
+    "payload": {
+      "count": 3
+    },
+    "can_be_stacked": true
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Join Telegram Channel [EN]",
+    "logo_urls": [
+      "telegram.svg"
+    ],
+    "type": 8,
+    "points": 150,
+    "priority": 1,
+    "prop_data": {
+      "link": "https://t.me/fibarium",
+      "chat_id": -1
+    },
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "Join Telegram Channel [RU]",
+    "logo_urls": [
+      "telegram.svg"
+    ],
+    "type": 8,
+    "points": 150,
+    "priority": 1,
+    "prop_data": {
+      "link": "https://t.me/fibarium_ru",
+      "chat_id": -1
+    },
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "Join X Channel",
+    "logo_urls": [
+      "x-twitter.svg"
+    ],
+    "type": 10,
+    "points": 150,
+    "priority": 2,
+    "prop_data": {
+      "link": "https://x.com/fibarium"
+    },
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "Join Warpcast Channel",
+    "logo_urls": [
+      "warpcast.svg"
+    ],
+    "type": 16,
+    "points": 150,
+    "priority": 3,
+    "prop_data": {
+      "link": "https://warpcast.com/fibarium"
+    },
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  }
+]

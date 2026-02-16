@@ -1,0 +1,13 @@
+[
+  {
+    "address": "rewrite",
+    "name": "Fibarium Frens",
+    "description": "Fibarium Frens Collection",
+    "status": 1,
+    "chain_id": 950000,
+    "prop_data": {
+      "has_task": true,
+      "has_booster": true
+    }
+  }
+]

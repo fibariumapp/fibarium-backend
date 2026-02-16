@@ -1,0 +1,148 @@
+openapi: 3.0.2
+
+info:
+  title: fibarium ai api
+  version: 0.1.1
+  description: fibarium ai v1
+
+servers:
+  - url: '{protocol}://{server}:{port}/api/v1'
+    variables:
+      port:
+        default: '5000'
+      protocol:
+        default: http
+        enum:
+          - http
+          - https
+      server:
+        default: localhost
+
+paths:
+  /health-check:
+    get:
+      operationId: healthCheck
+      tags:
+        - health
+      description: Returns 200 if service works okay.
+      responses:
+        '200':
+          description: fibarium internal health-check
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /create/poll:
+    post:
+      operationId: createPoll
+      tags:
+        - game
+      description: create poll from AI
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - chat_id
+                - creator_telegram_id
+                - question
+                - options
+                - correct_index
+                - explanation
+              properties:
+                chat_id:
+                  type: integer
+                  format: int64
+                creator_telegram_id:
+                  type: integer
+                  format: int64
+                question:
+                  type: string
+                options:
+                  type: array
+                  items:
+                    type: string
+                correct_index:
+                  type: integer
+                  format: int64
+                explanation:
+                  type: string
+      responses:
+        '204': { $ref: '#/components/responses/204NoContent' }
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /guild/list:
+    get:
+      operationId: getGuildList
+      tags:
+        - guilds
+      description: get list of guilds
+      responses:
+        '200':
+          description: response with guilds
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Guild'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+components:
+  schemas:
+    GuildID:
+      type: string
+      format: uuid
+
+    Guild:
+      type: object
+      required:
+        - id
+        - name
+        - count_users
+        - score
+      properties:
+        id:
+          $ref: '#/components/schemas/GuildID'
+        name:
+          type: string
+        description:
+          type: string
+        count_users:
+          type: integer
+          format: uint32
+        score:
+          type: number
+          format: double
+
+    APIErrorResponse:
+      type: object
+      required:
+        - error_msg
+      properties:
+        error:
+          description: error code
+          type: string
+        error_msg:
+          description: A human-readable explanation specific to this occurrence of the problem
+          type: string
+
+  responses:
+    204NoContent:
+      description: No content in response
+
+    DefaultError:
+      description: Server error. Retrying the request as is should succeed eventually.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/APIErrorResponse'

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package events.v1;
+
+option go_package = "events/v1";
+
+enum BoosterEventType {
+  BoosterEventTypeUnspecified = 0;
+  BoosterEventTypeCreate = 1;
+  BoosterEventTypeRemove = 2;
+}
+
+message BoosterEvent {
+  uint64 user_id = 1;
+  uint64 booster_id = 2;
+  BoosterEventType BoosterEventType = 3;
+}
+

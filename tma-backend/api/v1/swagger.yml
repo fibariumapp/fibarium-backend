@@ -1,0 +1,992 @@
+openapi: 3.0.2
+
+info:
+  title: fibarium bot api
+  version: 0.1.1
+  description: fibarium bot v1
+
+servers:
+  - url: '{protocol}://{server}:{port}/api/v1'
+    variables:
+      port:
+        default: '5000'
+      protocol:
+        default: http
+        enum:
+          - http
+          - https
+      server:
+        default: localhost
+
+paths:
+  /health-check:
+    get:
+      operationId: healthCheck
+      tags:
+        - health
+      description: Returns 200 if service works okay.
+      responses:
+        '200':
+          description: fibarium internal health-check
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - status
+                properties:
+                  status:
+                    type: string
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /auth:
+    post:
+      operationId: tgCreateAuthUser
+      tags:
+        - auth
+      description: create or get user with auth (+ add welcome bonus X points + add referral points for inviter)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - payload
+              properties:
+                payload:
+                  type: string
+                referral_code:
+                  type: string
+      responses:
+        '200':
+          description: fibarium tg mini app auth
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - access_token
+                  - gift
+                properties:
+                  access_token:
+                    type: string
+                  gift:
+                    $ref: '#/components/schemas/AuthGift'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /user:
+    get:
+      operationId: tgGetUser
+      tags:
+        - user
+      description: get telegram user
+      security:
+        - AuthToken: [ ]
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - username
+                  - picture
+                  - points
+                  - is_fibarium
+                  - referral_link
+                properties:
+                  username:
+                    type: string
+                  picture:
+                    type: string
+                  points:
+                    type: integer
+                    format: uint32
+                  is_fibarium:
+                    type: boolean
+                  referral_link:
+                    type: string
+                  unclaimed_achievements:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Achievement'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /user/profile:
+    put:
+      operationId: tgUserProfile
+      tags:
+        - user
+      description: update user profile
+      security:
+        - AuthToken: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              additionalProperties: false
+              type: object
+              properties:
+                profile_url:
+                  type: string
+      responses:
+        '204': { $ref: '#/components/responses/204NoContent' }
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /achievement/list:
+    get:
+      operationId: getUserAchievements
+      tags:
+        - achievement
+      description: get user achievements
+      security:
+        - AuthToken: [ ]
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Achievement'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /user/achievement/claim/{achType}:
+    put:
+      operationId: userAchievementClaim
+      tags:
+        - achievement
+      description: user achievement claim
+      security:
+        - AuthToken: [ ]
+      parameters:
+        - in: path
+          name: achType
+          required: true
+          schema:
+            type: integer
+            format: uint32
+      responses:
+        '204': { $ref: '#/components/responses/204NoContent' }
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /user/game/spins:
+    get:
+      operationId: tgGetGameSpinsForUser
+      tags:
+        - spinner
+      description: get game spins for user
+      security:
+        - AuthToken: [ ]
+      responses:
+        '200':
+          description: fibarium internal health-check
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - spins
+                  - next_updated_at
+                properties:
+                  spins:
+                    type: integer
+                    format: uint32
+                  next_updated_at:
+                    type: integer
+                    format: int64
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /game/spins/list:
+    get:
+      operationId: tgGetGameSpinsList
+      tags:
+        - spinner
+      description: get game spins
+      security:
+        - AuthToken: [ ]
+      responses:
+        '200':
+          description: successful
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - items
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/GameSpinItem'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /user/game/spins/create:
+    post:
+      operationId: tgGameSpinsCreateForUser
+      tags:
+        - spinner
+      description: game spins update
+      security:
+        - AuthToken: [ ]
+      responses:
+        '200':
+          description: fibarium create game spins
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - spins_count
+                  - delay_seconds
+                  - points
+                  - spin_id
+                properties:
+                  spins_count:
+                    type: integer
+                    format: uint32
+                  delay_seconds:
+                    type: number
+                    format: float32
+                    default: 5.0
+                  points:
+                    type: integer
+                    format: uint32
+                  spin_id:
+                    type: integer
+                    format: uint32
+
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /user/rank:
+    get:
+      operationId: tgGetUserRankFromLeaderboard
+      tags:
+        - user
+      description: get user rank from leaderboard
+      security:
+        - AuthToken: [ ]
+      responses:
+        '200':
+          description: successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - rank
+                  - total_points
+                properties:
+                  rank:
+                    type: integer
+                    format: uint32
+                  total_points:
+                    type: integer
+                    format: uint32
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /leaderboard:
+    get:
+      operationId: tgGetLeaderboard
+      tags:
+        - leaderboard
+      description: get leaderboard
+      security:
+        - AuthToken: [ ]
+      responses:
+        '200':
+          description: successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LeaderboardUser'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /list/activities:
+    get:
+      operationId: getListActivities
+      tags:
+        - properties
+      description: get list activities
+      security:
+        - AuthToken: [ ]
+      parameters:
+        - in: query
+          name: type
+          schema:
+            type: string
+            enum:
+              - all
+              - tasks
+              - referrals
+            default: all
+      responses:
+        '200':
+          description: response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Property'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /bind/property:
+    post:
+      operationId: bindProperty
+      tags:
+        - properties
+      description: add chosen stamp to user profile (on-chain or off-chain activity)
+      security:
+        - AuthToken: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - property_id
+              properties:
+                property_id:
+                  type: integer
+                  format: uint32
+                value:
+                  type: string
+                  description: "ton-address for checking event"
+      responses:
+        '204': { $ref: '#/components/responses/204NoContent' }
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /save/prepared-inline-message:
+    post:
+      operationId: SavePreparedInlineMessage
+      tags:
+        - telegram
+      description: save prepared inline message
+      security:
+        - AuthToken: [ ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - photo_url
+                - thumbnail_url
+                - title
+                - caption
+              properties:
+                photo_url:
+                  type: string
+                  description: photo url
+                thumbnail_url:
+                  type: string
+                  description: thumbnail url
+                title:
+                  type: string
+                caption:
+                  type: string
+                buttonText:
+                  type: string
+                buttonURL:
+                  type: string
+      responses:
+        '200':
+          description: save prepared inline message response ID
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - id
+                properties:
+                  id:
+                    type: string
+        default: { $ref: '#/components/responses/DefaultError' }
+
+
+  /guild/list:
+    get:
+      operationId: getGuildList
+      tags:
+        - guilds
+      description: get list of guilds
+      security:
+        - AuthToken: [ ]
+      responses:
+        '200':
+          description: response with guilds
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Guild'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /guild/info/{guildID}:
+    get:
+      operationId: getGuildByExternalID
+      tags:
+        - guilds
+      parameters:
+        - in: path
+          name: guildID
+          required: true
+          schema:
+            type: string
+            format: uuid
+      description: get guild by id
+      security:
+        - AuthToken: [ ]
+      responses:
+        '200':
+          description: response with guild info
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Guild'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /god/clean:
+    post:
+      operationId: godClean
+      tags:
+        - god
+      description: clean all (referral, tasks, daily, all)
+      security:
+        - AuthToken: [ ]
+      responses:
+        '204': { $ref: '#/components/responses/204NoContent' }
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /create/payment/invoice:
+    post:
+      operationId: createPaymentInvoice
+      security:
+        - AuthToken: [ ]
+      tags:
+        - payments
+      description: create payment invoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - item_id
+              properties:
+                item_id:
+                  type: string
+                  format: uuid
+      responses:
+        '200':
+          description: payment invoice response
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - link
+                properties:
+                  link:
+                    type: string
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /shop/items:
+    get:
+      operationId: getShopItemList
+      tags:
+        - shop
+      description: get shop items by category
+      parameters:
+        - in: query
+          name: category
+          required: true
+          schema:
+            type: string
+            enum:
+              - spinner
+        - in: query
+          name: currency
+          schema:
+            $ref: '#/components/schemas/CurrencyType'
+      responses:
+        '200':
+          description: response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ShopItem'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /currencies/payments:
+    post:
+      operationId: getCurrenciesForPayments
+      security:
+        - AuthToken: [ ]
+      tags:
+        - payments
+      description: get currencies list for payments
+      responses:
+        '200':
+          description: response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Currency'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /currencies/withdrawals:
+    post:
+      operationId: getCurrenciesForWithdrawals
+      security:
+        - AuthToken: [ ]
+      tags:
+        - payments
+      description: get currencies list for withdrawals
+      responses:
+        '200':
+          description: response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Currency'
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /create/withdrawals:
+    post:
+      operationId: create withdrawals
+      security:
+        - AuthToken: [ ]
+      tags:
+        - payments
+      description: create withdrawals
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - currency_id
+                - amount
+                - user_address
+              properties:
+                currency_id:
+                  type: string
+                  format: uuid
+                amount:
+                  type: number
+                  format: float64
+                user_address:
+                  type: string
+      responses:
+        '200':
+          description: create withdrawal order
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - order_id
+                properties:
+                  order_id:
+                    type: string
+                    format: uuid
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /event/nft-drop:
+    post:
+      operationId: eventNftDrop
+      tags:
+        - events
+      description: create event nft drop
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                required:
+                  - owner
+                  - contract
+                properties:
+                  owner:
+                    type: string
+                  contract:
+                    type: string
+      responses:
+        '204': { $ref: '#/components/responses/204NoContent' }
+        default: { $ref: '#/components/responses/DefaultError' }
+
+  /event/wallets:
+    get:
+      operationId: eventWallets
+      tags:
+        - events
+      description: create event nft drop
+      responses:
+        '200':
+          description: response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required:
+                    - owner
+                    - contract
+                  properties:
+                    owner:
+                      type: string
+                    contract:
+                      type: string
+        default: { $ref: '#/components/responses/DefaultError' }
+
+components:
+  securitySchemes:
+    AuthToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    Property:
+      type: object
+      required:
+        - name
+        - property_id
+        - logo_url
+        - task_type
+        - completed
+      properties:
+        property_id:
+          type: integer
+          format: uint32
+        name:
+          type: string
+          description: task name (join channel, twitter like, etc...)
+        link:
+          type: string
+          description: redirect link on tg, x, farcaster, discord, bot, web-site link
+        task_type:
+          type: string
+          enum:
+            - unspecified
+            - join_tg_channel
+            - join_tg_bot
+            - join_x_channel
+            - join_farcaster_channel
+            - like_x_post
+            - bind_ton_wallet
+            - bind_fibarium_id
+            - claim_referrals
+            - bind_ton_dns
+            - bind_game_spins
+            - bind_onchain_count_action
+            - bind_onchain_balance
+        points:
+          type: integer
+          format: uint32
+          description: if property bound to user then points = 0
+        current_count_action:
+          type: integer
+          format: uint32
+          description: current count action
+        min_count_action:
+          type: integer
+          format: uint32
+          description: minimum count action
+        logo_url:
+          type: string
+        description:
+          type: string
+        short_info:
+          type: string
+        required_info:
+          type: string
+          default: if property not available show whats need to do before (open parent task)
+        completed:
+          type: boolean
+        available:
+          type: boolean
+
+    Achievement:
+      type: object
+      required:
+        - ach_type
+        - name
+        - logo_url
+        - points
+        - is_claimed
+        - description
+      properties:
+        ach_type:
+          type: integer
+          format: uint32
+        name:
+          type: string
+        description:
+          type: string
+        logo_url:
+          type: string
+        points:
+          type: integer
+          format: uint32
+        is_claimed:
+          type: boolean
+          default: false
+
+    SpinnerGift:
+      type: object
+      description: spinner achievements or task (only last 1 from N)
+      properties:
+        achievement:
+          $ref: '#/components/schemas/Achievement'
+        task:
+          $ref: '#/components/schemas/Property'
+
+    AuthGift:
+      type: object
+      description: this automatically gift which fetching after user auth
+      properties:
+        is_gm:
+          type: boolean
+          description: daily gift for user
+        gm_points:
+          type: integer
+          format: uint32
+          description: daily gift points
+        is_premium:
+          type: boolean
+          description: gift for tg premium account (one-time gift)
+        premium_points:
+          type: integer
+          format: uint32
+          description: premium points for premium tg
+        is_welcome:
+          type: boolean
+          description: welcome points for first auth and join fibarium (one-time gift)
+        welcome_points:
+          type: integer
+          format: uint32
+          description: welcome points for first auth and join fibarium
+
+    GameSpinItem:
+      type: object
+      required:
+        - id
+        - title
+        - points
+      properties:
+        id:
+          type: integer
+          format: uint32
+        title:
+          type: string
+        points:
+          type: integer
+          format: uint32
+
+    GuildID:
+      type: string
+      format: uuid
+
+    GuildAccessStatus:
+      type: string
+      enum:
+        - unspecified
+        - forbidden
+        - ready
+        - accepted
+
+    GuildMember:
+      type: object
+      required:
+        - username
+        - points
+      properties:
+        username:
+          type: string
+        points:
+          type: integer
+          format: uint32
+        logo_url:
+          type: string
+
+    Guild:
+      type: object
+      required:
+        - id
+        - name
+        - access_status
+        - count_users
+        - photo_users
+        - points
+        - logo_url
+        - score
+        - members
+      properties:
+        id:
+          $ref: '#/components/schemas/GuildID'
+        name:
+          type: string
+        description:
+          type: string
+        link:
+          type: string
+        short_info:
+          type: string
+        logo_url:
+          type: string
+        access_status:
+          $ref: '#/components/schemas/GuildAccessStatus'
+        points:
+          type: integer
+          format: uint32
+        count_users:
+          type: integer
+          format: uint32
+        score:
+          type: number
+          format: double
+        photo_users:
+          type: array
+          items:
+            type: string
+        members:
+          type: array
+          items:
+            $ref: '#/components/schemas/GuildMember'
+
+    CurrencyType:
+      type: string
+      enum:
+        - points
+        - XTR
+        - TON
+
+    PaymentMethod:
+      type: string
+      enum:
+        - telegram
+
+    Currency:
+      type: object
+      required:
+        - id
+        - name
+        - symbol
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        symbol:
+          type: string
+
+    ShopItem:
+      type: object
+      required:
+        - id
+        - currency
+        - name
+        - price
+      properties:
+        id:
+          type: string
+          format: uuid
+        currency:
+          $ref: '#/components/schemas/Currency'
+        name:
+          type: string
+        description:
+          type: string
+        image_url:
+          type: string
+        price:
+          type: number
+          format: float64
+        total_items:
+          type: integer
+          format: uint32
+        available_items:
+          type: integer
+          format: uint32
+        deadline_at:
+          type: integer
+          format: int64
+
+    GameSpinUserUpdate:
+      type: object
+      required:
+        - id
+        - created_at
+      properties:
+        id:
+          type: integer
+          format: uint32
+        created_at:
+          type: integer
+          format: int64
+          minimum: 0
+
+    LeaderboardUser:
+      type: object
+      required:
+        - name
+        - rank
+        - total_points
+      properties:
+        rank:
+          type: integer
+          format: uint32
+        name:
+          type: string
+        total_points:
+          type: integer
+          format: uint32
+
+    APIErrorResponse:
+      type: object
+      required:
+        #        - error
+        - error_msg
+      properties:
+        error:
+          description: error code
+          type: string
+        error_msg:
+          description: A human-readable explanation specific to this occurrence of the problem
+          type: string
+
+  responses:
+    204NoContent:
+      description: No content in response
+
+    DefaultError:
+      description: Server error. Retrying the request as is should succeed eventually.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/APIErrorResponse'

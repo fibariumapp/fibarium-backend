@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Points",
+    "symbol": "Points",
+    "type": 1,
+    "active_for_payments": true,
+    "active_for_withdrawals": false,
+    "chain_id": 0
+  },
+  {
+    "name": "Telegram Stars",
+    "symbol": "XTR",
+    "type": 2,
+    "active_for_payments": true,
+    "active_for_withdrawals": false,
+    "price_usd": 0.015,
+    "chain_id": 0
+  },
+  {
+    "name": "TON",
+    "symbol": "TON",
+    "type": 3,
+    "active_for_payments": true,
+    "active_for_withdrawals": true,
+    "price_usd": 3.4,
+    "chain_id": 950000
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "name": "GM (daily gift)",
+    "type": 1,
+    "points": 50,
+    "is_active": true,
+    "is_one_time": false,
+    "is_tma": true
+  },
+  {
+    "name": "telegram premium",
+    "type": 2,
+    "points": 150,
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "telegram welcome",
+    "type": 3,
+    "points": 300,
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "referral common",
+    "type": 6,
+    "points": 100,
+    "is_active": true,
+    "is_one_time": false,
+    "is_tma": true
+  },
+  {
+    "name": "referral premium",
+    "type": 7,
+    "points": 200,
+    "is_active": true,
+    "is_one_time": false,
+    "is_tma": true
+  },
+  {
+    "name": "Make 8 Spins",
+    "logo_urls": [
+      "toncoin.svg"
+    ],
+    "type": 17,
+    "points": 300,
+    "prop_data": {
+      "count": 8
+    },
+    "priority": 4,
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "Make 25 Spins",
+    "logo_urls": [
+      "toncoin.svg"
+    ],
+    "type": 17,
+    "points": 1500,
+    "prop_data": {
+      "count": 25
+    },
+    "priority": 5,
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  },
+  {
+    "name": "Make 100 Spins",
+    "logo_urls": [
+      "toncoin.svg"
+    ],
+    "type": 17,
+    "points": 5000,
+    "prop_data": {
+      "count": 100
+    },
+    "priority": 6,
+    "is_active": true,
+    "is_one_time": true,
+    "is_tma": true
+  }
+]

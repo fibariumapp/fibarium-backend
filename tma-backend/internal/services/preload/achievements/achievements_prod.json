@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Starter Spin Gamer",
+    "description": "Make 100 spins",
+    "logo_url": "badge_100spinns.svg",
+    "banner_url": "100spinns.jpg",
+    "points": 250,
+    "type": 1,
+    "prop_data": {
+      "count": 100
+    },
+    "is_active": true
+  },
+  {
+    "name": "Pro Spin Gamer",
+    "description": "Make 300 spins",
+    "logo_url": "badge_300spinns.svg",
+    "banner_url": "300spinns.jpg",
+    "points": 500,
+    "type": 2,
+    "prop_data": {
+      "count": 300
+    },
+    "is_active": true
+  },
+  {
+    "name": "Ready to race",
+    "description": "Successfully complete 10 tasks",
+    "logo_url": "badge_10tasks_4.svg",
+    "banner_url": "10tasks.jpg",
+    "points": 250,
+    "type": 3,
+    "prop_data": {
+      "count": 10
+    },
+    "is_active": true
+  },
+  {
+    "name": "First Guild",
+    "description": "Join your first guild",
+    "logo_url": "badge_1guild.svg",
+    "banner_url": "1guild.jpg",
+    "points": 250,
+    "type": 4,
+    "prop_data": {
+      "count": 1
+    },
+    "is_active": true
+  },
+  {
+    "name": "Influencer",
+    "description": "Invite 10 peoples",
+    "logo_url": "badge_10friends.svg",
+    "banner_url": "10friends.jpg",
+    "points": 1000,
+    "type": 5,
+    "prop_data": {
+      "count": 10
+    },
+    "is_active": true
+  },
+  {
+    "name": "Socializer",
+    "description": "Join 10 guilds",
+    "logo_url": "badge_10guilds.svg",
+    "banner_url": "10guilds.jpg",
+    "points": 5000,
+    "type": 6,
+    "prop_data": {
+      "count": 10
+    },
+    "is_active": true
+  }
+]

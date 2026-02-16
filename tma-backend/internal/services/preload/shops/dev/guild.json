@@ -1,0 +1,41 @@
+[
+  {
+    "id": "0196be16-8c39-702b-bb93-750c564f8522",
+    "name": "VIP access",
+    "description": "VIP access in guild Fibarium Test Guild",
+    "price": 100,
+    "status": 1,
+    "category": 2,
+    "currency_type": 2,
+    "payload": {
+      "type": "access",
+      "guild_id": "0196be11-7ac0-7d2f-915f-59701fe07357"
+    }
+  },
+  {
+    "id": "0196be16-8c39-702b-bb93-784c3a6ba282",
+    "name": "Unbun from guild",
+    "description": "unbun from guild Fibarium Test Guild",
+    "price": 200,
+    "status": 1,
+    "category": 2,
+    "currency_type": 2,
+    "payload": {
+      "type": "unbun",
+      "guild_id": "0196be11-7ac0-7d2f-915f-59701fe07357"
+    }
+  },
+  {
+    "id": "0196be16-8c39-702b-bb93-7f6c5fd9fea8",
+    "name": "AI Agent Integration",
+    "description": "vip access in guild Fibarium Test Guild",
+    "price": 300,
+    "status": 1,
+    "category": 2,
+    "currency_type": 2,
+    "payload": {
+      "type": "ai-agent",
+      "guild_id": "0196be11-7ac0-7d2f-915f-59701fe07357"
+    }
+  }
+]

@@ -1,0 +1,124 @@
+[
+  {
+    "name": "Email",
+    "description": "verification email address",
+    "logo_urls": [
+      "email.svg"
+    ],
+    "type": 21,
+    "points": 50,
+    "is_active": true,
+    "privacy_level": 2,
+    "platform_connect": true,
+    "is_one_time": true,
+    "addons": 2,
+    "is_web": true
+  },
+  {
+    "name": "Twitter",
+    "description": "bind twitter account",
+    "logo_urls": [
+      "x-twitter.svg"
+    ],
+    "type": 22,
+    "points": 50,
+    "is_active": true,
+    "privacy_level": 2,
+    "platform_connect": true,
+    "is_one_time": true,
+    "addons": 2,
+    "is_web": true
+  },
+  {
+    "name": "Discord",
+    "description": "bind discord account",
+    "logo_urls": [
+      "discord.svg"
+    ],
+    "type": 23,
+    "points": 50,
+    "is_active": true,
+    "privacy_level": 2,
+    "platform_connect": true,
+    "is_one_time": true,
+    "addons": 2,
+    "is_web": true
+  },
+  {
+    "name": "Ethereum wallet",
+    "description": "bind EVM wallet",
+    "logo_urls": [
+      "wallet.svg"
+    ],
+    "type": 24,
+    "points": 50,
+    "is_active": true,
+    "privacy_level": 1,
+    "platform_connect": true,
+    "is_one_time": true,
+    "addons": 2,
+    "is_web": true
+  },
+  {
+    "name": "Solana wallet",
+    "description": "bind solana wallet",
+    "logo_urls": [
+      "solana.svg"
+    ],
+    "type": 25,
+    "points": 50,
+    "is_active": false,
+    "privacy_level": 1,
+    "platform_connect": true,
+    "is_one_time": true,
+    "addons": 2,
+    "is_web": true
+  },
+  {
+    "name": "Farcaster",
+    "description": "bind farcaster account",
+    "logo_urls": [
+      "farcaster.svg"
+    ],
+    "type": 26,
+    "points": 50,
+    "is_active": true,
+    "privacy_level": 2,
+    "platform_connect": true,
+    "is_one_time": true,
+    "addons": 2,
+    "is_web": true
+  },
+  {
+    "name": "BABT",
+    "description": "bind binance account bound",
+    "logo_urls": [
+      "bnb.svg",
+      "binance.svg"
+    ],
+    "type": 10000,
+    "points": 200,
+    "is_active": true,
+    "privacy_level": 1,
+    "platform_connect": false,
+    "is_one_time": true,
+    "addons": 2,
+    "is_web": true
+  },
+  {
+    "name": "Galxe Passport",
+    "description": "bind galxe passport",
+    "logo_urls": [
+      "bnb.svg",
+      "galxe.svg"
+    ],
+    "type": 10001,
+    "points": 200,
+    "is_active": true,
+    "privacy_level": 1,
+    "platform_connect": false,
+    "is_one_time": true,
+    "addons": 2,
+    "is_web": true
+  }
+]
